@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MY PAGE</title>
+  <link rel="stylesheet" href="estilização.css">
+  <!-- Font Awesome para ícones -->
+  <script src="https://kit.fontawesome.com/4a2a4f5e05.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo" translate="no">
+      <span id="logo-typing"></span>
+    </a>
+    <div id="hamburger" class="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+    <nav id="nav-bar" class="nav-bar">
+      <a href="#" class="active">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Skills</a>
+      <a href="#">Experience</a>
+      <a href="#">Contact me</a>
+    </nav>
+  </header>
+
+  <section class="home">
+    <div class="img fade-in">
+      <img src="img/96c6d9db-5cc8-483b-8313-06175485f8e7 (1).png" alt="Profile">
+
+    </div>
+
+    <div class="home-cont fade-in">
+      <h1>Hi it's&nbsp;<span>Duarte</span></h1>
+      <h3 class="typing-text">I'm a&nbsp;<span id="typed">Student</span></h3>
+      <p>
+        I am passionate about transforming ideas into technology. With experience in web development,
+        design, and innovation, I build solutions that connect people and businesses to the digital world.
+      </p>
+      <div class="btn-box">
+              <div class="social-media">
+        <a  href="https://facebook.com/teuUsuario" src="img/face.jpg" class="pic-0" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/teuUsuario" src="img/istgrm.jpg" class="pic-1 target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com/in/teuUsuario" src="img/discord.jpg" class="pic" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/244929414971?text=Ol%C3%A1%2C%20vim%20do%20seu%20portf%C3%B3lio!" src="img/whats.jpg" class="pic-2 target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Textos do typing (traduzíveis) -->
+  <ul id="typing-data" class="visually-hidden">
+    <li>Student</li>
+    <li>English Speaker</li>
+    <li>Web Developer</li>
+    <li>Developer</li>
+  </ul>
+
+  <script>
+    /* LOGO typing effect */
+    const logoText = "D.Coder";
+    const logoSpan = document.getElementById("logo-typing");
+    let logoIndex = 0;
+    function typeLogo(){
+      if(logoIndex < logoText.length){
+        logoSpan.textContent += logoText.charAt(logoIndex);
+        logoIndex++;
+        setTimeout(typeLogo, 200); // velocidade
+      }
+    }
+    window.addEventListener("load", typeLogo);
+
+    /* Typing effect no span */
+    function getTexts(){ return Array.from(document.querySelectorAll("#typing-data li")).map(li=>li.textContent.trim()); }
+    const typedSpan=document.getElementById("typed");
+    let count=0,index=0,isDeleting=false;
+    function type(){
+      const texts=getTexts(); if(!texts.length)return;
+      const current=texts[count]||texts[0];
+      if(isDeleting){ index=Math.max(0,index-1); typedSpan.textContent=current.slice(0,index);}
+      else{ index=Math.min(current.length,index+1); typedSpan.textContent=current.slice(0,index);}
+      if(!isDeleting&&index===current.length){ isDeleting=true; setTimeout(type,1400); return;}
+      else if(isDeleting&&index===0){ isDeleting=false; count=(count+1)%texts.length;}
+      setTimeout(type,isDeleting?70:120);
+    }
+    setTimeout(()=>{ const initial=getTexts(); if(initial.length) typedSpan.textContent=initial[0]; type(); },400);
+
+    /* Hamburguer toggle */
+    const hamburger=document.getElementById('hamburger'); const navBar=document.getElementById('nav-bar');
+    function toggleMenu(){ hamburger.classList.toggle('active'); navBar.classList.toggle('active'); }
+    hamburger.addEventListener('click',toggleMenu);
+    hamburger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMenu();}});
+    document.addEventListener('click',e=>{
+      if(navBar.classList.contains('active') && !navBar.contains(e.target) && !hamburger.contains(e.target)){
+        toggleMenu();
+      }
+    });
+
+    /* Fade-in */
+    window.addEventListener('load',()=>{
+      document.querySelectorAll('.fade-in').forEach(e=>e.classList.add('show'));
+    });
+  </script>
+</body>
+</html>
